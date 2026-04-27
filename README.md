@@ -81,6 +81,35 @@ ssh user@10.10.10.160
 bash 04-db-node-setup.sh
 ```
 
+### Step 6: Setup Kubernetes Dashboard (10.10.10.100 ONLY)
+
+```bash
+# Copy and run on control plane
+scp 06-dashboard-setup.sh user@10.10.10.100:~/
+ssh user@10.10.10.100
+bash 06-dashboard-setup.sh
+```
+
+**Access Dashboard:**
+
+```bash
+# Get admin token
+kubectl -n kubernetes-dashboard create token admin-user
+
+# Start proxy (keep running)
+kubectl proxy
+
+# Open in browser
+http://localhost:8001/api/v1/namespaces/kubernetes-dashboard/services/https:kubernetes-dashboard:/proxy/
+```
+
+**Alternative: NodePort Access (for external access)**
+
+```bash
+kubectl patch svc kubernetes-dashboard -n kubernetes-dashboard -p '{"spec": {"type": "NodePort"}}'
+# Then access via: https://10.10.10.100:30000
+```
+
 ## Post-Installation
 
 ### Access Cluster from Control Plane
